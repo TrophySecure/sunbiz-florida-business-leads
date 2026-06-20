@@ -1,200 +1,113 @@
-[Sunbiz Florida Business Leads](https://apify.com/pink_comic/sunbiz-florida-business-leads?fpr=data)
+[Sunbiz Florida Business Leads](https://apify.com/practicaltools/sunbiz-florida-business-leads?fpr=data)
 
-# Florida Business Leads - Sunbiz Daily Entity Filings
+**☀️ Florida Fresh Business Leads (Sunbiz Scraper)**
 
-Get verified Florida business leads with officer names, EINs, registered agents, and addresses. Download every LLC, corporation, and partnership filed in Florida for any date or date range from the official Sunbiz feed. Target newly formed entities for B2B outreach, insurance sales, legal services, and compliance. Results in minutes, not days.
+**Get new business leads 24 hours after they file. Beat the competition by 90 days.**
 
-No browser automation. No proxies. Downloads directly from the official Sunbiz SFTP bulk data server.
+Most lead generation tools (like Google Maps scrapers) are too slow. They only show you businesses *months* after they launch, once they've verified their address. By then, they already have a bank account, a website, and insurance.
 
----
+**Florida Fresh Business Leads** connects directly to the Florida Department of State (Sunbiz) daily filing database. It identifies new LLCs and Corporations **the morning after** they file their paperwork. It also supports **historical scraping** by automatically falling back to archived year folders (e.g., 2020-2024) if an older date range is provided.
 
-## What You Get
+## ---
 
-Each result is one business entity filing. A typical business day in Florida produces hundreds to several thousand new filings.
+**🚀 Why This Actor?**
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `documentNumber` | string | FL Division of Corporations document/filing number |
-| `name` | string | Entity name |
-| `status` | string | Entity status (Active, Inactive, etc.) |
-| `filingType` | string | Filing type code (DOMLC, FORPRO, DOMNP, FORLC, etc.) |
-| `fileDate` | string | Original filing date |
-| `feiNumber` | string | Federal Employer ID (EIN) |
-| `stateCountry` | string | State or country of incorporation |
-| `principalAddress` | object | Principal business address |
-| `mailingAddress` | object | Mailing address |
-| `registeredAgentName` | string | Registered agent name |
-| `registeredAgentAddress` | object | Registered agent address |
-| `officers` | array | Officers, directors, and managers (up to 6 per entity) |
-| `annualReports` | array | Annual report years and filing dates |
-| `lastTransactionDate` | string | Date of last transaction on record |
+- **⚡ First-Mover Advantage:** Reach new business owners before they even have a Tax ID (FEIN).
+- **📬 Direct Mail Ready:** Extracts the **Mailing Address** (often different from the physical address) so your letters actually get delivered.
+- **👤 Decision Maker Contact:** Parses out the "Authorized Person" (CEO/Owner) name, giving you a specific contact, not just "Current Resident."
+- **🛡️ 100% Verified:** Data comes directly from the official state government records (Sunbiz.org), not third-party databases.
 
----
+## ---
 
-## Sample Output
+**🎯 Perfect For**
 
-```
-{
-  "documentNumber": "L26000161070",
-  "name": "EXAMPLE CONSULTING LLC",
-  "status": "Active",
-  "filingType": "DOMLC",
-  "fileDate": "2026-03-19",
-  "feiNumber": "",
-  "stateCountry": "FL",
-  "principalAddress": {
-    "street1": "123 MAIN STREET",
-    "city": "ORLANDO",
-    "state": "FL",
-    "zip": "32801"
-  },
-  "mailingAddress": {
-    "street1": "123 MAIN STREET",
-    "city": "ORLANDO",
-    "state": "FL",
-    "zip": "32801"
-  },
-  "registeredAgentName": "DOE JANE",
-  "registeredAgentAddress": {
-    "street1": "123 MAIN STREET",
-    "city": "ORLANDO",
-    "state": "FL",
-    "zip": "32801"
-  },
-  "officers": [
-    {
-      "title": "CEO",
-      "name": "DOE JANE",
-      "address": "123 MAIN STREET",
-      "city": "ORLANDO",
-      "state": "FL",
-      "zip": "32801"
-    }
-  ]
-}
-```
-
----
-
-## Who Uses This
-
-**Business bankers** targeting newly formed LLCs and corps for business checking accounts, credit lines, and merchant services. Download daily filings to find entities registered this week before competitors reach them.
-
-**Insurance agents** selling general liability, E&O, and workers' comp to new businesses. Officer names and principal addresses are ready for outreach the day the entity is filed.
-
-**Accountants and CPAs** prospecting new business clients at tax season. New LLC filings mean new businesses that need bookkeeping, payroll, and tax prep.
-
-**Web agencies and SaaS sales teams** building targeted prospect lists of Florida businesses. Filter by filing type and active status to focus on operating companies.
-
-**Compliance and legal teams** verifying that a counterparty is an active, properly registered Florida entity before executing contracts, extending credit, or onboarding a vendor.
-
----
-
-## How to Use
-
-### Step 1: Configure your date range
-
-Daily filing files are available for Florida business days (Monday–Friday, excluding state holidays). The Sunbiz SFTP feed is updated each business day.
-
-**Download filings for a single day:**
-
-```
-{
-  "startDate": "2026-03-14"
-}
-```
-
-**Download filings for a date range:**
-
-```
-{
-  "startDate": "2026-03-10",
-  "endDate": "2026-03-14"
-}
-```
-
-**Filter to active domestic LLCs only:**
-
-```
-{
-  "startDate": "2026-03-14",
-  "filingTypes": ["DOMLC"],
-  "activeOnly": true
-}
-```
-
-### Input reference
-
-| Parameter | Type | Required | Description |
-| --- | --- | --- | --- |
-| `startDate` | string | Yes | First date to download filings for (YYYY-MM-DD). |
-| `endDate` | string | No | Last date to download filings for (YYYY-MM-DD). Defaults to `startDate` if empty. |
-| `filingTypes` | string[] | No | Filter to specific filing type codes. Leave empty for all types. |
-| `activeOnly` | boolean | No | When true, only returns entities with Active status. Default: false. |
-
-### Common filing type codes
-
-| Code | Description |
+| Industry | The Use Case |
 | --- | --- |
-| `DOMLC` | Domestic Limited Liability Company |
-| `FORLC` | Foreign Limited Liability Company |
-| `DOMPRO` | Domestic Profit Corporation |
-| `FORPRO` | Foreign Profit Corporation |
-| `DOMNP` | Domestic Non-Profit Corporation |
-| `FORNP` | Foreign Non-Profit Corporation |
-| `DOMLP` | Domestic Limited Partnership |
+| **Business Bankers** | Offer checking accounts to entities that just incorporated (and don't have one yet). |
+| **Insurance Agents** | Sell General Liability/Workers Comp to new LLCs (a legal requirement). |
+| **Web Agencies** | Pitch "New Business Packages" (Logo + Site) before they hire someone else. |
+| **Accountants/CPA** | Target businesses with isFresh: true (No FEIN) to sell Tax ID setup services. |
 
-Leave `filingTypes` empty to receive all entity types.
+## ---
 
----
+**⚙️ Data Output**
 
-## Cost Estimate
+We provide a clean, enriched JSON object for every new filing.
 
-Pricing is $0.002 per result.
+**Key Feature:** The isFresh flag tells you if the business has a Tax ID yet. If true, they are a prime target for setup services.
 
-| Run size | Estimated cost |
-| --- | --- |
-| 100 results | ~$0.20 |
-| 500 results | ~$1.00 |
-| 1,000 results | ~$2.00 |
-| 5,000 results | ~$10.00 |
+```
+{  
+    "documentNumber": "L25000556930",  
+    "entityName": "GULF LINE CONSTRUCTION LLC",  
+    "status": "Active",  
+    "filingType": "FLAL",  
+    "filingDate": "2025-12-12",  
+    "feiNumber": null,  
+    "isFresh": true,  // TRUE = No Tax ID detected (Hot Lead!)  
+    "contactMethods": {  
+        "mailing": {  
+            "address": "3095 SPRING OAK AVE, PALM HARBOR, FL, 34684",  
+            "type": "Verified Government Record"  
+        },  
+        "phone": null,  
+        "email": null  
+    },  
+    "notes": "No FEIN detected. Perfect candidate for Tax/Banking setup services. Ideal for Direct Mail.",  
+    "owners": [  
+        {  
+            "name": "PENNOYER NICHOLAS",  
+            "title": "AMBR",  
+            "type": "Person"  
+        }  
+    ],  
+    "mailingAddress": {  
+        "street": "3095 SPRING OAK AVE",  
+        "city": "PALM HARBOR",  
+        "state": "FL",  
+        "zip": "34684",  
+        "country": "US"  
+    },  
+    "contact_string": "GULF LINE CONSTRUCTION LLC (PALM HARBOR, FL) - Owner: PENNOYER NICHOLAS"  
+}
+```
 
-Florida typically has hundreds to several thousand new business filings on each business day. A single-day run without filters will return all filings for that day. Use `filingTypes` and `activeOnly` to limit output to what you need.
+## ---
 
----
+**🛠 Input Configuration**
 
-## Output Formats
+This actor is designed to be simple. Just set the date range (or leave it blank for "Yesterday").
 
-Results are available in JSON, CSV, and Excel from the Apify dataset viewer. Connect to downstream tools via the Apify API or webhooks.
+- **startDate**: (Optional) The date to start scraping from (Format: YYYY-MM-DD).
 
----
+- *Default:* If left empty, it scrapes **Yesterday's** filings.
+- **endDate**: (Optional) The date to end scraping (Format: YYYY-MM-DD).
 
-## FAQ
+- *Default:* If left empty, it scrapes up to **Today**.
+- **entityType**: Filter by LLC, Corporation, or All.
+- **maxItems**: Limit the number of leads (Default: 100).
+- **proxyConfiguration**: Standard Apify Proxy settings (recommended).
 
-**Does this require a paid API key or credentials?**
-No. Sunbiz bulk data is freely available via the Florida Division of Corporations public SFTP server. No account or API key is required.
+**Example Input:**
 
-**How far back does the data go?**
-The Sunbiz SFTP feed provides daily filing files. Availability of historical files depends on what Sunbiz retains on the SFTP server. Recent files (past several months) are reliably available. For older historical data, contact the Florida Division of Corporations directly.
+```
+{  
+  "startDate": "2025-12-28",
+  "maxItems": 50
+}
+```
 
-**What is in the officers array?**
-Each entry includes the officer's name, title (e.g. MGR, MGRM, P, VP, S, T), and address if provided. Up to 6 officers are included per entity, reflecting what was submitted in the filing.
+## ---
 
-**What does the annual reports array contain?**
-Each entry includes the report year and the date it was filed. This shows how consistently the entity has maintained its annual report obligations with the state.
+**💡 How to Scale**
 
-**Can I get filings for weekends or holidays?**
-No. The Sunbiz SFTP feed publishes files only for Florida business days. Requesting a weekend or holiday date will return no results for that date. Multi-day ranges automatically skip non-business days.
+Since Sunbiz publishes new files every business day, we recommend setting up an **Apify Schedule** for this Actor.
 
-**Why might an entity show as Inactive?**
-An entity may become inactive if it fails to file annual reports, is administratively dissolved by the state, or voluntarily withdraws. The `activeOnly` flag filters these out if you only want operating companies.
+- **Recommended Schedule:** Every weekday at **7:00 AM EST**.
+- **Workflow:** Schedule the actor -> Automatically export results to Google Sheets/Airtable -> Your Sales Team works the "New Leads" list every morning.
 
-**Is the data real-time?**
-Filing data reflects what Sunbiz published for the requested dates. Same-day filings may not appear until the next business day when Sunbiz processes and uploads the daily file.
+## ---
 
-## Related actors
+**🛡 Legal & Compliance**
 
-- [US Business Entity Search](https://apify.com/pink_comic/us-business-entity-search) -- search 18 states at once
-- [Building Permits & Construction Leads](https://apify.com/pink_comic/building-permits-construction-leads) -- active permits across 50+ cities
-- [TX Business Leads](https://apify.com/pink_comic/texas-business-leads) -- Texas business entity search
-- [Email Validation](https://apify.com/pink_comic/email-validation-checker) -- bulk email verification
+This actor accesses **public record data** provided by the Florida Department of State pursuant to Florida's Public Records Law (Chapter 119, F.S.). It is designed for legitimate B2B outreach. Users are responsible for complying with all local marketing regulations (CAN-SPAM, etc.) when contacting these businesses.
